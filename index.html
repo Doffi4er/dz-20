@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stride | Premium Footwear for Every Step</title>
+  <meta name="description" content="Stride — premium footwear for athletic performance and everyday comfort." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0B0E14',
+            card: '#111622',
+            stride: {
+              orange: '#FF5A00',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.7s ease-out forwards',
+            'slide-up': 'slideUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0E14;
+      color: #FFFFFF;
+    }
+
+    .bg-stride-dark {
+      background-color: #0B0E14;
+    }
+
+    .bg-stride-card {
+      background-color: #111622;
+    }
+
+    .text-stride-orange {
+      color: #FF5A00;
+    }
+
+    .bg-stride-orange {
+      background-color: #FF5A00;
+    }
+
+    .border-stride-orange {
+      border-color: #FF5A00;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .product-img {
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .swatch {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 3px #FF5A00;
+      transform: scale(1.15);
+    }
+
+    .star-fill {
+      color: #FF5A00;
+    }
+
+    .star-empty {
+      color: #334155;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-stride-orange selection:text-white overflow-x-hidden">
+
+  <!-- ==================== A. TOP BAR ==================== -->
+  <div
+    class="bg-stride-orange text-[11px] font-medium text-white px-6 py-[7px] flex items-center justify-center gap-2 uppercase tracking-wider">
+    <i data-lucide="truck" class="w-3 h-3"></i>
+    <span>Free shipping on orders over $75</span>
+    <span class="mx-1 opacity-70">|</span>
+    <span>Use code <span class="font-bold">STRIDE20</span> for 20% off your first order</span>
+  </div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <nav class="fixed top-0 left-0 right-0 z-[60] bg-[#0B0E14]/70 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div
+          class="w-10 h-10 bg-stride-orange rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(255,90,0,0.4)]">
+          <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="font-bold text-xl tracking-tight">Stride</span>
+      </a>
+
+      <!-- Desktop menu -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#shop" class="hover:text-white transition-colors">Shop</a>
+        <a href="#categories" class="hover:text-white transition-colors">Categories</a>
+        <a href="#new-arrivals" class="hover:text-white transition-colors">New Arrivals</a>
+        <a href="#sale" class="hover:text-white transition-colors">Sale</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+      </div>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-5">
+        <button class="text-gray-400 hover:text-white transition-colors" aria-label="Search">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button id="themeToggle" class="text-gray-400 hover:text-white transition-colors" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </button>
+        <button class="relative text-gray-400 hover:text-white transition-colors" aria-label="Wishlist">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="wishlistBadge"
+            class="absolute -top-1 -right-1 w-4 h-4 bg-stride-orange text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button class="text-gray-400 hover:text-white transition-colors" aria-label="Profile">
+          <i data-lucide="user" class="w-5 h-5"></i>
+        </button>
+        <button class="relative text-white hover:text-white transition-colors" aria-label="Cart">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span id="cartBadge"
+            class="absolute -top-1 -right-1 w-4 h-4 bg-stride-orange text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden text-gray-400 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu"
+    class="fixed inset-0 z-[70] bg-[#0B0E14] transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 flex justify-between items-center border-b border-white/10">
+      <span class="font-bold text-xl tracking-tight">Stride</span>
+      <button id="closeMobileMenu" class="text-gray-400 hover:text-white">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="flex-1 px-6 py-6 space-y-3">
+      <a href="#shop"
+        class="block py-3 text-white hover:text-stride-orange transition-colors border-b border-white/5 pb-3">Shop</a>
+      <a href="#categories"
+        class="block py-3 text-white hover:text-stride-orange transition-colors border-b border-white/5 pb-3">Categories</a>
+      <a href="#new-arrivals"
+        class="block py-3 text-white hover:text-stride-orange transition-colors border-b border-white/5 pb-3">New
+        Arrivals</a>
+      <a href="#sale"
+        class="block py-3 text-white hover:text-stride-orange transition-colors border-b border-white/5 pb-3">Sale</a>
+      <a href="#about"
+        class="block py-3 text-white hover:text-stride-orange transition-colors border-b border-white/5 pb-3">About</a>
+    </nav>
+    <div class="px-6 py-6 border-t border-white/10 flex gap-3">
+      <button
+        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-white"><i
+          data-lucide="heart" class="w-5 h-5"></i></button>
+      <button
+        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-white"><i
+          data-lucide="user" class="w-5 h-5"></i></button>
+      <button
+        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-white"><i
+          data-lucide="shopping-cart" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+
+  <!-- ==================== B. HERO SECTION ==================== -->
+  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_60%_40%,rgba(255,90,0,0.18),transparent_60%)]">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left column -->
+        <div class="animate-fade-in">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[11px] font-bold text-stride-orange tracking-wider mb-6">
+            <i data-lucide="sparkles" class="w-3 h-3"></i> New Collection 2026
+          </span>
+          <h1 class="text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+            Step Into <span class="text-stride-orange">Your Best</span>
+          </h1>
+          <p class="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
+            Premium footwear for every step of your journey. From athletic performance to everyday comfort.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#shop"
+              class="px-8 py-4 bg-stride-orange text-white font-bold rounded-xl hover:bg-orange-600 transition-all shadow-[0_0_25px_rgba(255,90,0,0.35)] flex items-center gap-2">
+              Shop Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#categories"
+              class="px-8 py-4 bg-transparent border border-white/10 text-white font-bold rounded-xl hover:bg-white/5 hover:border-white transition-all flex items-center gap-2">
+              Browse Categories <i data-lucide="menu" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <div class="mt-16 flex items-end gap-8">
+            <div class="text-left">
+              <div class="text-2xl font-bold text-white">50K+</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Happy Customers</div>
+            </div>
+            <div class="px-4 py-1.5 bg-white/5 rounded-lg text-left">
+              <div class="text-2xl font-bold text-white flex items-center gap-1">4.9 <i data-lucide="star"
+                  class="w-3.5 h-3.5 star-fill"></i></div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Average Rating</div>
+            </div>
+            <div class="text-left">
+              <div class="text-2xl font-bold text-white">300+</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Styles Available</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="relative group">
+          <div
+            class="absolute inset-0 bg-stride-orange/20 rounded-2xl blur-[120px] -z-10 group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div
+            class="relative rounded-2xl border border-white/10 overflow-hidden shadow-2xl transform -rotate-3 group-hover:rotate-0 transition-transform duration-500">
+            <img src="https://images.unsplash.com/photo-1608234900531-e4e671f8c6c4?w=700&q=80&fit=crop"
+              alt="Red sneaker" class="w-full h-[440px] object-cover product-img" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/80 to-transparent"></div>
+          </div>
+
+          <!-- Glassmorphism badges -->
+          <div
+            class="absolute left-0 top-1/4 glass px-5 py-3 rounded-xl text-white font-semibold shadow-xl -translate-y-1/2">
+            <i data-lucide="truck" class="w-4 h-4 mr-2 text-stride-orange inline"></i> Free Shipping (On orders over
+            $75)
+          </div>
+          <div
+            class="absolute right-0 top-1/6 bg-stride-orange text-white px-5 py-3 rounded-xl font-bold shadow-[0_0_30px_rgba(255,90,0,0.5)] -translate-y-1/2">
+            Up To <span class="block text-2xl font-black">40%</span> Off
+          </div>
+          <div
+            class="absolute right-0 bottom-1/4 glass px-5 py-3 rounded-xl text-white font-semibold shadow-xl translate-y-1/2">
+            <i data-lucide="refresh-ccw" class="w-4 h-4 mr-2 text-stride-orange inline"></i> Easy Returns (30-day
+            guarantee)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== C. SHOP BY CATEGORY ==================== -->
+  <section id="categories" class="py-20 bg-stride-dark">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-3">Shop by Category</h2>
+        <p class="text-gray-400">Find your perfect fit across every sport and style.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&fit=crop" alt="Running shoes"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Running</span>
+            <h3 class="text-xl font-bold text-white mt-1">Performance Running</h3>
+            <p class="text-xs text-gray-400 mt-1">48 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              Performance shoes built for speed and endurance</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1596684880299-b07b3671e7ff?w=600&q=80&fit=crop" alt="Sneakers"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Sneakers</span>
+            <h3 class="text-xl font-bold text-white mt-1">Street Sneakers</h3>
+            <p class="text-xs text-gray-400 mt-1">86 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Classic
+              and contemporary streetwear styles</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1575107159837-a51e6409c1b4?w=600&q=80&fit=crop"
+            alt="Basketball shoes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Basketball</span>
+            <h3 class="text-xl font-bold text-white mt-1">Court Basketball</h3>
+            <p class="text-xs text-gray-400 mt-1">32 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              Court-ready shoes with superior ankle support</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1606107556188-74b889e4e069?w=600&q=80&fit=crop" alt="Casual shoes"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Casual</span>
+            <h3 class="text-xl font-bold text-white mt-1">Everyday Casual</h3>
+            <p class="text-xs text-gray-400 mt-1">64 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              Everyday comfort meets effortless style</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1608263997591-622d105b137c?w=600&q=80&fit=crop" alt="Boots"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Boots</span>
+            <h3 class="text-xl font-bold text-white mt-1">Rugged Boots</h3>
+            <p class="text-xs text-gray-400 mt-1">28 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Rugged
+              style for any terrain</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+
+        <article class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80&fit=crop" alt="Sandals"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full">
+            <span class="text-stride-orange font-bold text-xs uppercase tracking-wider">Sandals</span>
+            <h3 class="text-xl font-bold text-white mt-1">Summer Sandals</h3>
+            <p class="text-xs text-gray-400 mt-1">24 products</p>
+            <p class="text-sm text-white mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              Breathable comfort for warmer days</p>
+            <a href="#"
+              class="mt-3 inline-block text-stride-orange text-xs font-bold underline decoration-stride-orange/40 hover:decoration-stride-orange">Shop
+              Now →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== D. FEATURED COLLECTION ==================== -->
+  <section id="shop" class="py-20 bg-[#0B0E14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">Featured Collection</h2>
+          <p class="text-gray-400">Our most popular styles handpicked for you.</p>
+        </div>
+        <a href="#"
+          class="text-stride-orange text-sm font-bold hover:underline underline decoration-stride-orange/40 hover:decoration-stride-orange flex items-center gap-2">
+          View All Featured <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featuredGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== E. FEATURES STRIP ==================== -->
+  <section class="py-20 bg-stride-dark border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div
+            class="w-12 h-12 bg-stride-orange/20 rounded-xl flex items-center justify-center mx-auto mb-4 text-stride-orange shadow-[0_0_15px_rgba(255,90,0,0.3)]">
+            <i data-lucide="truck" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Free Shipping</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Free standard shipping on all orders over $75. Express
+            options available.</p>
+        </div>
+        <div class="text-center">
+          <div
+            class="w-12 h-12 bg-stride-orange/20 rounded-xl flex items-center justify-center mx-auto mb-4 text-stride-orange shadow-[0_0_15px_rgba(255,90,0,0.3)]">
+            <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">60-Day Returns</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Changed your mind? Return unworn items within 60 days, no
+            questions asked.</p>
+        </div>
+        <div class="text-center">
+          <div
+            class="w-12 h-12 bg-stride-orange/20 rounded-xl flex items-center justify-center mx-auto mb-4 text-stride-orange shadow-[0_0_15px_rgba(255,90,0,0.3)]">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Size Guarantee</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Not the right fit? Exchange for a different size at no extra
+            cost.</p>
+        </div>
+        <div class="text-center">
+          <div
+            class="w-12 h-12 bg-stride-orange/20 rounded-xl flex items-center justify-center mx-auto mb-4 text-stride-orange shadow-[0_0_15px_rgba(255,90,0,0.3)]">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Secure Checkout</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Your payment information is encrypted and secure. Shop with
+            confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== F. NEW ARRIVALS ==================== -->
+  <section id="new-arrivals" class="py-20 bg-[#0B0E14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#166534]/20 border border-[#166534]/30 text-[#4ade80] text-[11px] font-bold uppercase tracking-wider mb-2">
+          <span class="w-1.5 h-1.5 bg-[#4ade80] rounded-full"></span> Just Dropped
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">New Arrivals</h2>
+          <p class="text-gray-400">Fresh drops that just landed.</p>
+        </div>
+        <a href="#"
+          class="text-sm font-bold text-white hover:text-stride-orange transition-colors flex items-center gap-2">
+          Shop New Arrivals <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="newArrivalsGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== G. TESTIMONIALS ==================== -->
+  <section class="py-20 bg-stride-dark">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stride-orange/10 text-stride-orange text-[11px] font-bold uppercase tracking-wider">Customer
+          Love</span>
+        <h2 class="text-3xl font-bold text-white mt-3 mb-8">What Our Customers Say</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-stride-card p-8 rounded-2xl border border-white/10">
+          <div class="flex gap-1 text-yellow-400 mb-6">
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6">"Stride changed my running game completely. The cushioning is insane, and
+            they look great with everything."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&fit=crop"
+              alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <div class="text-sm font-bold text-white">Marcus Chen</div>
+              <div class="text-xs text-gray-500">Marathon Runner</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stride-card p-8 rounded-2xl border border-white/10">
+          <div class="flex gap-1 text-yellow-400 mb-6">
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6">"Finally, shoes that keep up with my HIIT classes. Supportive, stylish,
+            and true to size."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&fit=crop"
+              alt="Emily Rodriguez" class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <div class="text-sm font-bold text-white">Emily Rodriguez</div>
+              <div class="text-xs text-gray-500">Fitness Instructor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stride-card p-8 rounded-2xl border border-white/10">
+          <div class="flex gap-1 text-yellow-400 mb-6">
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+            <i data-lucide="star" class="w-5 h-5 star-fill"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6">"The quality is top-tier. I've gotten more compliments on these than any
+            other sneakers I own."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&fit=crop" alt="David Kim"
+              class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <div class="text-sm font-bold text-white">David Kim</div>
+              <div class="text-xs text-gray-500">Sneaker Enthusiast</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats under testimonials -->
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-bold text-white">50K+</div>
+          <div class="text-sm text-gray-500 uppercase tracking-wider">Happy Customers</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white">4.9<span class="text-sm font-normal text-gray-500 ml-1">/5</span>
+          </div>
+          <div class="text-sm text-gray-500 uppercase tracking-wider">Average Rating</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white">15K+</div>
+          <div class="text-sm text-gray-500 uppercase tracking-wider">5-Star Reviews</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white">98%</div>
+          <div class="text-sm text-gray-500 uppercase tracking-wider">Would Recommend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== H. CTA BLOCK ==================== -->
+  <section class="py-20 bg-stride-orange text-white overflow-hidden relative">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.15),transparent_50%)]">
+    </div>
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl lg:text-4xl font-bold mb-4">Ready to Step Up Your Game?</h2>
+      <p class="text-gray-200 mb-10 max-w-lg mx-auto leading-relaxed">Get 15% off your first order when you join the
+        Stride Club. Limited time offer.</p>
+
+      <form id="ctaForm" class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+        <input type="email" id="ctaEmail" placeholder="Enter your email"
+          class="w-full sm:w-72 px-5 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-stride-orange focus:ring-1 focus:ring-stride-orange transition-all" />
+        <button type="submit"
+          class="px-8 py-4 bg-white text-stride-orange font-bold rounded-xl hover:bg-stride-orange hover:text-white transition-all">Get
+          15% Off</button>
+      </form>
+      <p class="text-[11px] text-gray-300 mt-3">No spam, ever. Unsubscribe anytime.</p>
+
+      <div class="mt-16">
+        <p class="text-gray-300 mb-6 text-sm">Download Our App</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            class="flex items-center gap-3 px-6 py-3 bg-[#0B0E14] text-white rounded-lg text-sm font-bold hover:bg-white hover:text-black transition-all group">
+            <span class="group-hover:text-black text-gray-300">Download on the</span><br />
+            <span class="text-xs font-bold">App Store</span>
+          </button>
+          <button
+            class="flex items-center gap-3 px-6 py-3 bg-[#0B0E14] text-white rounded-lg text-sm font-bold hover:bg-white hover:text-black transition-all group">
+            <span class="group-hover:text-black text-gray-300">Get it on</span><br />
+            <span class="text-xs font-bold">Google Play</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== I. FOOTER ==================== -->
+  <footer class="bg-stride-dark border-t border-white/10">
+    <!-- Newsletter strip -->
+    <div class="bg-stride-card/50 border-b border-white/5 py-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="md:flex md:items-center md:justify-between gap-6">
+          <div class="mb-4 md:mb-0">
+            <h3 class="text-lg font-bold text-white mb-1">Join the Stride Club</h3>
+            <p class="text-sm text-gray-400">Get 15% off your first order, plus early access to new drops.</p>
+          </div>
+          <form id="footerForm" class="flex flex-col sm:flex-row gap-3 w-full sm:w-96">
+            <input type="email" id="footerEmail" placeholder="Enter your email"
+              class="flex-1 px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-stride-orange" />
+            <button type="submit"
+              class="px-6 py-3 bg-stride-orange text-white font-bold rounded-xl hover:bg-orange-600 transition-all whitespace-nowrap">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main footer -->
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <!-- Column 1: Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-stride-orange rounded flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-bold text-lg tracking-tight">Stride</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6">Premium footwear engineered for athletic performance and
+            everyday comfort. Step into your best.</p>
+          <div class="flex gap-3">
+            <a href="#"
+              class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-stride-orange transition-all"><i
+                data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#"
+              class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-stride-orange transition-all"><i
+                data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#"
+              class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-stride-orange transition-all"><i
+                data-lucide="x" class="w-5 h-5"></i></a>
+            <a href="#"
+              class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-stride-orange transition-all"><i
+                data-lucide="youtube" class="w-5 h-5"></i></a>
+            <a href="#"
+              class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-stride-orange transition-all"><i
+                data-lucide="tiktok" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Shop -->
+        <div>
+          <h4 class="text-white font-bold mb-6">Shop</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Running</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Sneakers</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Basketball</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Casual</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Boots</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Sandals</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Help -->
+        <div>
+          <h4 class="text-white font-bold mb-6">Help</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Size Guide</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Shipping & Returns</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: About -->
+        <div>
+          <h4 class="text-white font-bold mb-6">About</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Our Story</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Press</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Sustainability</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 py-6">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+          <div class="text-gray-400">© 2026 Stride. All rights reserved.</div>
+          <div class="flex gap-4">
+            <span class="text-gray-500">VISA</span>
+            <span class="text-gray-500">Mastercard</span>
+            <span class="text-gray-500">AMEX</span>
+            <span class="text-gray-500">PayPal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
